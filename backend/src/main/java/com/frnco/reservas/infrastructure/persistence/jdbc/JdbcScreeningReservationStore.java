@@ -55,12 +55,13 @@ public class JdbcScreeningReservationStore implements ScreeningReservationStore 
 	public void appendReservation(Reservation reservation) {
 		try {
 			jdbc.sql("""
-							insert into cinema_reservations (id, screening_id, customer_id)
-							values (:id, :screening_id, :customer_id)
+							insert into cinema_reservations (id, screening_id, customer_id, expires_at)
+							values (:id, :screening_id, :customer_id, :expires_at)
 							""")
 					.param("id", reservation.id().value())
 					.param("screening_id", reservation.screeningId().value())
 					.param("customer_id", reservation.customerId().value())
+					.param("expires_at", reservation.expiresAt())
 					.update();
 			for (SeatCode seat : reservation.seats()) {
 				jdbc.sql("""
@@ -76,6 +77,19 @@ public class JdbcScreeningReservationStore implements ScreeningReservationStore 
 		catch (DuplicateKeyException exception) {
 			throw new DomainRuleViolation("Seat is already reserved for this screening");
 		}
+	}
+
+	@Override
+	@Transactional
+	public int releaseExpiredReservations(OffsetDateTime now) {
+		return jdbc.sql("""
+						delete from cinema_reserved_seats seats
+						using cinema_reservations reservations
+						where seats.reservation_id = reservations.id
+						  and reservations.expires_at <= :now
+						""")
+				.param("now", now)
+				.update();
 	}
 
 	private Screening mapScreening(ResultSet resultSet, int rowNumber) throws SQLException {
@@ -109,7 +123,7 @@ public class JdbcScreeningReservationStore implements ScreeningReservationStore 
 
 	private List<Reservation> findReservations(ScreeningId screeningId) {
 		List<ReservedSeatRow> rows = jdbc.sql("""
-						select r.id, r.customer_id, rs.seat_code
+						select r.id, r.customer_id, r.expires_at, rs.seat_code
 						from cinema_reservations r
 						join cinema_reserved_seats rs on rs.reservation_id = r.id
 						where r.screening_id = :screening_id
@@ -119,11 +133,12 @@ public class JdbcScreeningReservationStore implements ScreeningReservationStore 
 				.query((rs, rowNumber) -> new ReservedSeatRow(
 						rs.getObject("id", UUID.class),
 						rs.getObject("customer_id", UUID.class),
+						rs.getObject("expires_at", OffsetDateTime.class),
 						rs.getString("seat_code")))
 				.list();
 		Map<UUID, ReservationRows> grouped = new LinkedHashMap<>();
 		for (ReservedSeatRow row : rows) {
-			grouped.computeIfAbsent(row.reservationId(), id -> new ReservationRows(id, row.customerId()))
+			grouped.computeIfAbsent(row.reservationId(), id -> new ReservationRows(id, row.customerId(), row.expiresAt()))
 					.addSeat(new SeatCode(row.seatCode()));
 		}
 		return grouped.values().stream()
@@ -131,22 +146,25 @@ public class JdbcScreeningReservationStore implements ScreeningReservationStore 
 						new ReservationId(group.reservationId()),
 						screeningId,
 						new CustomerId(group.customerId()),
-						group.seats()))
+						group.seats(),
+						group.expiresAt()))
 				.toList();
 	}
 
-	private record ReservedSeatRow(UUID reservationId, UUID customerId, String seatCode) {
+	private record ReservedSeatRow(UUID reservationId, UUID customerId, OffsetDateTime expiresAt, String seatCode) {
 	}
 
 	private static final class ReservationRows {
 
 		private final UUID reservationId;
 		private final UUID customerId;
+		private final OffsetDateTime expiresAt;
 		private final List<SeatCode> seats = new ArrayList<>();
 
-		private ReservationRows(UUID reservationId, UUID customerId) {
+		private ReservationRows(UUID reservationId, UUID customerId, OffsetDateTime expiresAt) {
 			this.reservationId = reservationId;
 			this.customerId = customerId;
+			this.expiresAt = expiresAt;
 		}
 
 		private UUID reservationId() {
@@ -155,6 +173,10 @@ public class JdbcScreeningReservationStore implements ScreeningReservationStore 
 
 		private UUID customerId() {
 			return customerId;
+		}
+
+		private OffsetDateTime expiresAt() {
+			return expiresAt;
 		}
 
 		private List<SeatCode> seats() {

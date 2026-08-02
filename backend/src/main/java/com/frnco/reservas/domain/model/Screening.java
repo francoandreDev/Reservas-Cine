@@ -3,6 +3,7 @@ package com.frnco.reservas.domain.model;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.time.OffsetDateTime;
 
 public final class Screening {
 
@@ -56,7 +57,15 @@ public final class Screening {
 	}
 
 	public Reservation reserveSeats(ReservationId reservationId, Customer customer, List<SeatCode> requestedSeats) {
-		Reservation reservation = Reservation.requested(reservationId, this, customer, requestedSeats);
+		return reserveSeats(reservationId, customer, requestedSeats, OffsetDateTime.now().plusMinutes(15));
+	}
+
+	public Reservation reserveSeats(
+			ReservationId reservationId,
+			Customer customer,
+			List<SeatCode> requestedSeats,
+			OffsetDateTime expiresAt) {
+		Reservation reservation = Reservation.requested(reservationId, this, customer, requestedSeats, expiresAt);
 		ensureSeatsAreAvailable(reservation.seats());
 		reservations.add(reservation);
 		return reservation;

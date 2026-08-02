@@ -40,7 +40,8 @@ class CinemaBusinessRulesTest {
 				ReservationId.newId(),
 				ScreeningId.newId(),
 				CustomerId.newId(),
-				List.of()))
+				List.of(),
+				OffsetDateTime.parse("2026-08-03T18:15:00-05:00")))
 				.isInstanceOf(DomainRuleViolation.class)
 				.hasMessage("Reservation must include at least one seat");
 	}
@@ -51,7 +52,8 @@ class CinemaBusinessRulesTest {
 				ReservationId.newId(),
 				ScreeningId.newId(),
 				CustomerId.newId(),
-				List.of(new SeatCode("A1"), new SeatCode("a1"))))
+				List.of(new SeatCode("A1"), new SeatCode("a1")),
+				OffsetDateTime.parse("2026-08-03T18:15:00-05:00")))
 				.isInstanceOf(DomainRuleViolation.class)
 				.hasMessage("Reservation cannot include duplicated seats");
 	}
