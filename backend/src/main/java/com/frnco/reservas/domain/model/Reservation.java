@@ -11,6 +11,7 @@ public final class Reservation {
 	private final CustomerId customerId;
 	private final List<SeatCode> seats;
 	private final OffsetDateTime expiresAt;
+	private ReservationStatus status;
 
 	Reservation(
 			ReservationId id,
@@ -18,11 +19,22 @@ public final class Reservation {
 			CustomerId customerId,
 			List<SeatCode> seats,
 			OffsetDateTime expiresAt) {
+		this(id, screeningId, customerId, seats, expiresAt, ReservationStatus.HELD);
+	}
+
+	private Reservation(
+			ReservationId id,
+			ScreeningId screeningId,
+			CustomerId customerId,
+			List<SeatCode> seats,
+			OffsetDateTime expiresAt,
+			ReservationStatus status) {
 		this.id = Objects.requireNonNull(id, "Reservation id is required");
 		this.screeningId = Objects.requireNonNull(screeningId, "Screening id is required");
 		this.customerId = Objects.requireNonNull(customerId, "Customer id is required");
 		this.seats = List.copyOf(Objects.requireNonNull(seats, "Reserved seats are required"));
 		this.expiresAt = Objects.requireNonNull(expiresAt, "Reservation expiration is required");
+		this.status = Objects.requireNonNull(status, "Reservation status is required");
 		if (this.seats.isEmpty()) {
 			throw new DomainRuleViolation("Reservation must include at least one seat");
 		}
@@ -50,7 +62,17 @@ public final class Reservation {
 			CustomerId customerId,
 			List<SeatCode> seats,
 			OffsetDateTime expiresAt) {
-		return new Reservation(id, screeningId, customerId, seats, expiresAt);
+		return restore(id, screeningId, customerId, seats, expiresAt, ReservationStatus.HELD);
+	}
+
+	public static Reservation restore(
+			ReservationId id,
+			ScreeningId screeningId,
+			CustomerId customerId,
+			List<SeatCode> seats,
+			OffsetDateTime expiresAt,
+			ReservationStatus status) {
+		return new Reservation(id, screeningId, customerId, seats, expiresAt, status);
 	}
 
 	public ReservationId id() {
@@ -73,6 +95,10 @@ public final class Reservation {
 		return expiresAt;
 	}
 
+	public ReservationStatus status() {
+		return status;
+	}
+
 	public boolean includesSeat(SeatCode seatCode) {
 		return seats.contains(seatCode);
 	}
@@ -80,6 +106,34 @@ public final class Reservation {
 	public boolean isExpiredAt(OffsetDateTime now) {
 		Objects.requireNonNull(now, "Current time is required");
 		return !expiresAt.isAfter(now);
+	}
+
+	public boolean blocksSeatAt(OffsetDateTime now) {
+		return status != ReservationStatus.PAYMENT_FAILED
+				&& status != ReservationStatus.EXPIRED
+				&& !isExpiredAt(now);
+	}
+
+	public boolean isPaid() {
+		return status == ReservationStatus.PAID;
+	}
+
+	public void confirmPaymentAt(OffsetDateTime paidAt) {
+		Objects.requireNonNull(paidAt, "Payment time is required");
+		if (status != ReservationStatus.HELD) {
+			throw new DomainRuleViolation("Only held reservations can be paid");
+		}
+		if (isExpiredAt(paidAt)) {
+			throw new DomainRuleViolation("Expired reservations cannot be paid");
+		}
+		status = ReservationStatus.PAID;
+	}
+
+	public void markPaymentFailed() {
+		if (status != ReservationStatus.HELD) {
+			throw new DomainRuleViolation("Only held reservations can fail payment");
+		}
+		status = ReservationStatus.PAYMENT_FAILED;
 	}
 
 	public int seatCount() {

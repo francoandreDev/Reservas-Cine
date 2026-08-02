@@ -13,4 +13,10 @@ public interface ScreeningReservationStore {
 	void appendReservation(Reservation reservation);
 
 	int releaseExpiredReservations(OffsetDateTime now);
+
+	Optional<Reservation> findReservation(com.frnco.reservas.domain.model.ReservationId reservationId);
+
+	void markReservationPaid(Reservation reservation);
+
+	void markPaymentFailedAndReleaseSeats(Reservation reservation);
 }
