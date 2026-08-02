@@ -1,9 +1,9 @@
 package com.frnco.reservas.domain.model;
 
+import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
-import java.time.OffsetDateTime;
 
 public final class Screening {
 
@@ -65,6 +65,17 @@ public final class Screening {
 			Customer customer,
 			List<SeatCode> requestedSeats,
 			OffsetDateTime expiresAt) {
+		return reserveSeats(reservationId, customer, requestedSeats, expiresAt, ReservationPolicies.none());
+	}
+
+	public Reservation reserveSeats(
+			ReservationId reservationId,
+			Customer customer,
+			List<SeatCode> requestedSeats,
+			OffsetDateTime expiresAt,
+			ReservationPolicy policy) {
+		Objects.requireNonNull(policy, "Reservation policy is required");
+		policy.validate(customer, requestedSeats);
 		Reservation reservation = Reservation.requested(reservationId, this, customer, requestedSeats, expiresAt);
 		ensureSeatsAreAvailable(reservation.seats());
 		reservations.add(reservation);

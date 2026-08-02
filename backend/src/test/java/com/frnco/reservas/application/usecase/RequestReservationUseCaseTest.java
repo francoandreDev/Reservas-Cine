@@ -9,6 +9,7 @@ import com.frnco.reservas.domain.model.Customer;
 import com.frnco.reservas.domain.model.CustomerId;
 import com.frnco.reservas.domain.model.DomainRuleViolation;
 import com.frnco.reservas.domain.model.MovieTitle;
+import com.frnco.reservas.domain.model.MaximumTicketsPolicy;
 import com.frnco.reservas.domain.model.Reservation;
 import com.frnco.reservas.domain.model.ReservationId;
 import com.frnco.reservas.domain.model.Screening;
@@ -73,6 +74,21 @@ class RequestReservationUseCaseTest {
 				List.of(new SeatCode("Z9")))))
 				.isInstanceOf(DomainRuleViolation.class)
 				.hasMessage("Reserved seat must belong to the screening auditorium");
+	}
+
+	@Test
+	void appliesReservationPolicySelectedByApplication() {
+		RequestReservationUseCase useCase = new RequestReservationUseCase(
+				ReservationId::newId,
+				() -> OffsetDateTime.parse("2026-08-03T18:15:00-05:00"),
+				new MaximumTicketsPolicy(1));
+
+		assertThatThrownBy(() -> useCase.execute(new RequestReservationCommand(
+				screening(),
+				new Customer(CustomerId.newId(), "Franco"),
+				List.of(new SeatCode("A1"), new SeatCode("A2")))))
+				.isInstanceOf(DomainRuleViolation.class)
+				.hasMessage("Reservation exceeds maximum tickets policy");
 	}
 
 	private Screening screening() {
