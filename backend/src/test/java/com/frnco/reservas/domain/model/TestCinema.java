@@ -4,16 +4,16 @@ import java.time.OffsetDateTime;
 import java.util.Arrays;
 import java.util.List;
 
-final class TestCinema {
+public final class TestCinema {
 
 	private TestCinema() {
 	}
 
-	static OffsetDateTime expiresAt() {
+	public static OffsetDateTime expiresAt() {
 		return OffsetDateTime.parse("2026-08-03T18:15:00-05:00");
 	}
 
-	static Screening screeningWithSeats(String... seatCodes) {
+	public static Screening screeningWithSeats(String... seatCodes) {
 		List<Seat> seats = Arrays.stream(seatCodes)
 				.map(SeatCode::new)
 				.map(Seat::new)
