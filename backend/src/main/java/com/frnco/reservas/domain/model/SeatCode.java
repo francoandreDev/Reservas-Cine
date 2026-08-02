@@ -8,7 +8,7 @@ public record SeatCode(String value) {
 	public SeatCode {
 		Objects.requireNonNull(value, "Seat code is required");
 		if (value.isBlank()) {
-			throw new IllegalArgumentException("Seat code cannot be blank");
+			throw new DomainRuleViolation("Seat code cannot be blank");
 		}
 		value = value.trim().toUpperCase(Locale.ROOT);
 	}

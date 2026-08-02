@@ -41,9 +41,9 @@ class InitialCinemaModelTest {
 
 	@Test
 	void rejectsMissingOrUnnamedBasicConcepts() {
-		assertThatThrownBy(() -> new MovieTitle(" ")).isInstanceOf(IllegalArgumentException.class);
+		assertThatThrownBy(() -> new MovieTitle(" ")).isInstanceOf(DomainRuleViolation.class);
 		assertThatThrownBy(() -> new SeatCode(null)).isInstanceOf(NullPointerException.class);
-		assertThatThrownBy(() -> new Customer(CustomerId.newId(), "")).isInstanceOf(IllegalArgumentException.class);
+		assertThatThrownBy(() -> new Customer(CustomerId.newId(), "")).isInstanceOf(DomainRuleViolation.class);
 	}
 
 	@Test

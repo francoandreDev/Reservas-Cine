@@ -35,4 +35,8 @@ public final class Screening {
 	public boolean isShownIn(AuditoriumId auditoriumId) {
 		return auditorium.id().equals(auditoriumId);
 	}
+
+	public boolean hasSeat(SeatCode seatCode) {
+		return auditorium.hasSeat(seatCode);
+	}
 }

@@ -15,10 +15,10 @@ public final class RequestReservationUseCase {
 
 	public Reservation execute(RequestReservationCommand command) {
 		Objects.requireNonNull(command, "Reservation command is required");
-		return new Reservation(
+		return Reservation.requested(
 				reservationIds.get(),
-				command.screening().id(),
-				command.customer().id(),
+				command.screening(),
+				command.customer(),
 				command.seats());
 	}
 }

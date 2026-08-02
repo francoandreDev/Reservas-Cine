@@ -1,11 +1,13 @@
 package com.frnco.reservas.application.usecase;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import com.frnco.reservas.domain.model.Auditorium;
 import com.frnco.reservas.domain.model.AuditoriumId;
 import com.frnco.reservas.domain.model.Customer;
 import com.frnco.reservas.domain.model.CustomerId;
+import com.frnco.reservas.domain.model.DomainRuleViolation;
 import com.frnco.reservas.domain.model.MovieTitle;
 import com.frnco.reservas.domain.model.Reservation;
 import com.frnco.reservas.domain.model.ReservationId;
@@ -59,6 +61,18 @@ class RequestReservationUseCaseTest {
 		assertThat(first.screeningId()).isEqualTo(second.screeningId());
 		assertThat(first.includesSeat(seat)).isTrue();
 		assertThat(second.includesSeat(seat)).isTrue();
+	}
+
+	@Test
+	void delegatesSeatMembershipRuleToDomain() {
+		RequestReservationUseCase useCase = new RequestReservationUseCase(ReservationId::newId);
+
+		assertThatThrownBy(() -> useCase.execute(new RequestReservationCommand(
+				screening(),
+				new Customer(CustomerId.newId(), "Franco"),
+				List.of(new SeatCode("Z9")))))
+				.isInstanceOf(DomainRuleViolation.class)
+				.hasMessage("Reserved seat must belong to the screening auditorium");
 	}
 
 	private Screening screening() {

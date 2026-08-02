@@ -15,6 +15,24 @@ public final class Reservation {
 		this.screeningId = Objects.requireNonNull(screeningId, "Screening id is required");
 		this.customerId = Objects.requireNonNull(customerId, "Customer id is required");
 		this.seats = List.copyOf(Objects.requireNonNull(seats, "Reserved seats are required"));
+		if (this.seats.isEmpty()) {
+			throw new DomainRuleViolation("Reservation must include at least one seat");
+		}
+		if (this.seats.stream().distinct().count() != this.seats.size()) {
+			throw new DomainRuleViolation("Reservation cannot include duplicated seats");
+		}
+	}
+
+	public static Reservation requested(
+			ReservationId id,
+			Screening screening,
+			Customer customer,
+			List<SeatCode> seats) {
+		Objects.requireNonNull(screening, "Screening is required");
+		Objects.requireNonNull(customer, "Customer is required");
+		Reservation reservation = new Reservation(id, screening.id(), customer.id(), seats);
+		reservation.ensureSeatsBelongTo(screening);
+		return reservation;
 	}
 
 	public ReservationId id() {
@@ -39,5 +57,13 @@ public final class Reservation {
 
 	public int seatCount() {
 		return seats.size();
+	}
+
+	private void ensureSeatsBelongTo(Screening screening) {
+		for (SeatCode seat : seats) {
+			if (!screening.hasSeat(seat)) {
+				throw new DomainRuleViolation("Reserved seat must belong to the screening auditorium");
+			}
+		}
 	}
 }

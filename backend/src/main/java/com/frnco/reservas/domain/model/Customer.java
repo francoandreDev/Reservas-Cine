@@ -11,7 +11,7 @@ public final class Customer {
 		this.id = Objects.requireNonNull(id, "Customer id is required");
 		Objects.requireNonNull(name, "Customer name is required");
 		if (name.isBlank()) {
-			throw new IllegalArgumentException("Customer name cannot be blank");
+			throw new DomainRuleViolation("Customer name cannot be blank");
 		}
 		this.name = name.trim();
 	}
