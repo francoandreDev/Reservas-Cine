@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:18-alpine
+    container_name: reservas-postgres
+    environment:
+      POSTGRES_DB: reservas
+      POSTGRES_USER: reservas_app
+      POSTGRES_PASSWORD: reservas_dev_password
+    ports:
+      - "55432:5432"
+    volumes:
+      - reservas_postgres_cluster_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U reservas_app -d reservas"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  reservas_postgres_cluster_data:

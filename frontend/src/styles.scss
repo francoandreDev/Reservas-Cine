@@ -1,0 +1,23 @@
+/* You can add global styles to this file, and also import other style files */
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --color-page: #f7f8fa;
+  --color-surface: #ffffff;
+  --color-text: #18202a;
+  --color-muted: #667085;
+  --color-border: #d8dee8;
+  --color-action: #0f766e;
+  --color-focus: #f2b705;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+}
