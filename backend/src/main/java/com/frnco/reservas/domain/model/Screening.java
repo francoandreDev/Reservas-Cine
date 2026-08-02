@@ -1,5 +1,7 @@
 package com.frnco.reservas.domain.model;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 public final class Screening {
@@ -8,12 +10,14 @@ public final class Screening {
 	private final MovieTitle movieTitle;
 	private final Auditorium auditorium;
 	private final ScreeningSchedule schedule;
+	private final List<Reservation> reservations;
 
 	public Screening(ScreeningId id, MovieTitle movieTitle, Auditorium auditorium, ScreeningSchedule schedule) {
 		this.id = Objects.requireNonNull(id, "Screening id is required");
 		this.movieTitle = Objects.requireNonNull(movieTitle, "Movie title is required");
 		this.auditorium = Objects.requireNonNull(auditorium, "Auditorium is required");
 		this.schedule = Objects.requireNonNull(schedule, "Screening schedule is required");
+		this.reservations = new ArrayList<>();
 	}
 
 	public ScreeningId id() {
@@ -38,5 +42,28 @@ public final class Screening {
 
 	public boolean hasSeat(SeatCode seatCode) {
 		return auditorium.hasSeat(seatCode);
+	}
+
+	public Reservation reserveSeats(ReservationId reservationId, Customer customer, List<SeatCode> requestedSeats) {
+		Reservation reservation = Reservation.requested(reservationId, this, customer, requestedSeats);
+		ensureSeatsAreAvailable(reservation.seats());
+		reservations.add(reservation);
+		return reservation;
+	}
+
+	public boolean hasReservedSeat(SeatCode seatCode) {
+		return reservations.stream().anyMatch(reservation -> reservation.includesSeat(seatCode));
+	}
+
+	public List<Reservation> reservations() {
+		return List.copyOf(reservations);
+	}
+
+	private void ensureSeatsAreAvailable(List<SeatCode> requestedSeats) {
+		for (SeatCode requestedSeat : requestedSeats) {
+			if (hasReservedSeat(requestedSeat)) {
+				throw new DomainRuleViolation("Seat is already reserved for this screening");
+			}
+		}
 	}
 }

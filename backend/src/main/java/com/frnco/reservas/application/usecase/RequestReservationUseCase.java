@@ -15,9 +15,8 @@ public final class RequestReservationUseCase {
 
 	public Reservation execute(RequestReservationCommand command) {
 		Objects.requireNonNull(command, "Reservation command is required");
-		return Reservation.requested(
+		return command.screening().reserveSeats(
 				reservationIds.get(),
-				command.screening(),
 				command.customer(),
 				command.seats());
 	}

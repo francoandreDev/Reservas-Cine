@@ -61,9 +61,8 @@ class CinemaBusinessRulesTest {
 		Screening screening = screeningWithSeats("A1");
 		Customer customer = new Customer(CustomerId.newId(), "Franco");
 
-		assertThatThrownBy(() -> Reservation.requested(
+		assertThatThrownBy(() -> screening.reserveSeats(
 				ReservationId.newId(),
-				screening,
 				customer,
 				List.of(new SeatCode("B2"))))
 				.isInstanceOf(DomainRuleViolation.class)

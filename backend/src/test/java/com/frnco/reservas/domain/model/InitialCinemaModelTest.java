@@ -27,10 +27,9 @@ class InitialCinemaModelTest {
 		Customer customer = new Customer(
 				new CustomerId(UUID.fromString("00000000-0000-0000-0000-000000000003")),
 				"Franco");
-		Reservation reservation = new Reservation(
+		Reservation reservation = screening.reserveSeats(
 				new ReservationId(UUID.fromString("00000000-0000-0000-0000-000000000004")),
-				screening.id(),
-				customer.id(),
+				customer,
 				List.of(seat.code()));
 
 		assertThat(auditorium.hasSeat(new SeatCode("A1"))).isTrue();
@@ -46,16 +45,4 @@ class InitialCinemaModelTest {
 		assertThatThrownBy(() -> new Customer(CustomerId.newId(), "")).isInstanceOf(DomainRuleViolation.class);
 	}
 
-	@Test
-	void documentsRulesThatAreNotImplementedYet() {
-		SeatCode seat = new SeatCode("B4");
-		ScreeningId screeningId = ScreeningId.newId();
-		CustomerId customerId = CustomerId.newId();
-
-		Reservation first = new Reservation(ReservationId.newId(), screeningId, customerId, List.of(seat));
-		Reservation second = new Reservation(ReservationId.newId(), screeningId, CustomerId.newId(), List.of(seat));
-
-		assertThat(first.includesSeat(seat)).isTrue();
-		assertThat(second.includesSeat(seat)).isTrue();
-	}
 }

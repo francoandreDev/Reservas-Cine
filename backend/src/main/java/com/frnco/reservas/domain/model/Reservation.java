@@ -10,7 +10,7 @@ public final class Reservation {
 	private final CustomerId customerId;
 	private final List<SeatCode> seats;
 
-	public Reservation(ReservationId id, ScreeningId screeningId, CustomerId customerId, List<SeatCode> seats) {
+	Reservation(ReservationId id, ScreeningId screeningId, CustomerId customerId, List<SeatCode> seats) {
 		this.id = Objects.requireNonNull(id, "Reservation id is required");
 		this.screeningId = Objects.requireNonNull(screeningId, "Screening id is required");
 		this.customerId = Objects.requireNonNull(customerId, "Customer id is required");
@@ -23,7 +23,7 @@ public final class Reservation {
 		}
 	}
 
-	public static Reservation requested(
+	static Reservation requested(
 			ReservationId id,
 			Screening screening,
 			Customer customer,

@@ -44,7 +44,7 @@ class RequestReservationUseCaseTest {
 	}
 
 	@Test
-	void doesNotProtectDuplicateReservationsYet() {
+	void routesReservationThroughScreeningAggregate() {
 		RequestReservationUseCase useCase = new RequestReservationUseCase(ReservationId::newId);
 		Screening screening = screening();
 		SeatCode seat = new SeatCode("A1");
@@ -53,14 +53,14 @@ class RequestReservationUseCaseTest {
 				screening,
 				new Customer(CustomerId.newId(), "Ana"),
 				List.of(seat)));
-		Reservation second = useCase.execute(new RequestReservationCommand(
+		assertThatThrownBy(() -> useCase.execute(new RequestReservationCommand(
 				screening,
 				new Customer(CustomerId.newId(), "Luis"),
-				List.of(seat)));
+				List.of(seat))))
+				.isInstanceOf(DomainRuleViolation.class)
+				.hasMessage("Seat is already reserved for this screening");
 
-		assertThat(first.screeningId()).isEqualTo(second.screeningId());
 		assertThat(first.includesSeat(seat)).isTrue();
-		assertThat(second.includesSeat(seat)).isTrue();
 	}
 
 	@Test
