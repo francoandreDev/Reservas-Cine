@@ -1,0 +1,277 @@
+.analytics-page,
+.chart-grid,
+.bar-list,
+.pie-section {
+  display: grid;
+  gap: 1rem;
+}
+
+.analytics-page,
+.chart-panel,
+.pie-section,
+.table-panel,
+.empty-state {
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.analytics-page {
+  padding: 1rem;
+  animation: page-in 260ms ease both;
+}
+
+.page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h2 {
+  font-size: clamp(1.45rem, 2vw, 1.9rem);
+}
+
+h3,
+h4 {
+  font-size: 1.05rem;
+}
+
+p,
+small,
+.bar-label span {
+  color: var(--color-muted);
+}
+
+h4 {
+  margin: 0;
+}
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.metric-grid article {
+  display: grid;
+  gap: 0.35rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 0.85rem;
+  background: var(--color-page);
+}
+
+.metric-grid span {
+  color: var(--color-muted);
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.metric-grid strong {
+  font-size: 2rem;
+}
+
+.chart-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.pie-section,
+.chart-panel,
+.table-panel {
+  padding: 1rem;
+}
+
+.pie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 0.75rem;
+}
+
+.pie-card {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 0.8rem;
+  background: var(--color-page);
+}
+
+.pie-card.featured {
+  align-items: center;
+  background: var(--color-surface-raised);
+}
+
+.pie-card p {
+  margin-top: 0.25rem;
+  font-size: 0.9rem;
+}
+
+.donut {
+  display: grid;
+  flex: 0 0 auto;
+  width: 9.2rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 18px var(--color-surface);
+}
+
+.donut.small {
+  width: 5.2rem;
+  box-shadow: inset 0 0 0 12px var(--color-surface);
+}
+
+.donut span {
+  display: grid;
+  width: 4.5rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-weight: 900;
+}
+
+.donut.small span {
+  width: 3rem;
+  font-size: 0.82rem;
+}
+
+.pie-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.pie-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--color-muted);
+  font-weight: 800;
+}
+
+.pie-legend i {
+  width: 0.85rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.pie-legend .held {
+  background: var(--color-warning-border);
+}
+
+.pie-legend .paid {
+  background: var(--color-action);
+}
+
+.pie-legend .available {
+  border: 1px solid var(--color-border);
+  background: var(--color-page);
+}
+
+.bar-row {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.bar-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.bar-track {
+  display: flex;
+  height: 0.8rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--color-page);
+}
+
+.bar-track i {
+  display: block;
+  min-width: 0;
+}
+
+.bar-track .held {
+  background: var(--color-warning-border);
+}
+
+.bar-track .paid {
+  background: var(--color-action);
+}
+
+.showtime-table {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 0.75rem;
+}
+
+.table-head,
+.table-row {
+  display: grid;
+  grid-template-columns: 1.35fr 1.25fr 1fr 0.7fr 0.7fr 0.8fr;
+  gap: 0.75rem;
+  align-items: center;
+  border-radius: 8px;
+  padding: 0.65rem 0.75rem;
+}
+
+.table-head {
+  background: var(--color-page);
+  color: var(--color-muted);
+  font-size: 0.78rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.table-row {
+  border: 1px solid var(--color-border);
+}
+
+.empty-state {
+  padding: 1rem;
+  color: var(--color-muted);
+}
+
+@media (max-width: 900px) {
+  .metric-grid,
+  .chart-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .table-head {
+    display: none;
+  }
+
+  .table-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .metric-grid,
+  .chart-grid {
+    grid-template-columns: 1fr;
+  }
+}

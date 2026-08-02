@@ -1,0 +1,169 @@
+<section class="analytics-page" aria-labelledby="analytics-title">
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">Operación</p>
+      <h2 id="analytics-title">Resumen de ocupación</h2>
+      <p>Vista de lectura para entender reservas temporales, ventas y disponibilidad.</p>
+    </div>
+  </div>
+
+  @if (analytics) {
+    <div class="metric-grid" aria-label="Métricas generales">
+      <article>
+        <span>Total asientos</span>
+        <strong>{{ analytics.totalSeats }}</strong>
+      </article>
+      <article>
+        <span>Temporales</span>
+        <strong>{{ analytics.heldSeats }}</strong>
+      </article>
+      <article>
+        <span>Pagados</span>
+        <strong>{{ analytics.paidSeats }}</strong>
+      </article>
+      <article>
+        <span>Disponibles</span>
+        <strong>{{ analytics.availableSeats }}</strong>
+      </article>
+    </div>
+
+    <section class="pie-section" aria-labelledby="pie-chart-title">
+      <div>
+        <h3 id="pie-chart-title">Ocupación circular</h3>
+        <p>Los círculos separan reservas temporales, asientos pagados y asientos disponibles.</p>
+      </div>
+
+      @if (overviewPie) {
+        <article class="pie-card featured">
+          <div class="donut" [style.background]="overviewPie.style" aria-hidden="true">
+            <span>{{ overviewPie.occupiedPercent }}%</span>
+          </div>
+          <div>
+            <h4>{{ overviewPie.label }}</h4>
+            <p>{{ overviewPie.heldSeats }} temporales · {{ overviewPie.paidSeats }} pagados · {{ overviewPie.availableSeats }} libres</p>
+          </div>
+        </article>
+      }
+
+      <div class="pie-grid" aria-label="Gráficos circulares por película y sala">
+        @for (pie of moviePies; track pie.label) {
+          <article class="pie-card">
+            <div class="donut small" [style.background]="pie.style" aria-hidden="true">
+              <span>{{ pie.occupiedPercent }}%</span>
+            </div>
+            <div>
+              <h4>{{ pie.label }}</h4>
+              <p>{{ pie.heldSeats }} temporal · {{ pie.paidSeats }} pagado · {{ pie.availableSeats }} libre</p>
+            </div>
+          </article>
+        }
+        @for (pie of auditoriumPies; track pie.label) {
+          <article class="pie-card compact">
+            <div class="donut small" [style.background]="pie.style" aria-hidden="true">
+              <span>{{ pie.occupiedPercent }}%</span>
+            </div>
+            <div>
+              <h4>{{ pie.label }}</h4>
+              <p>{{ pie.heldSeats }} temporal · {{ pie.paidSeats }} pagado · {{ pie.availableSeats }} libre</p>
+            </div>
+          </article>
+        }
+      </div>
+
+      <div class="pie-legend" aria-label="Leyenda de gráficos circulares">
+        <span><i class="held"></i>Temporal</span>
+        <span><i class="paid"></i>Pagado</span>
+        <span><i class="available"></i>Disponible</span>
+      </div>
+    </section>
+
+    <div class="chart-grid">
+      <section class="chart-panel" aria-labelledby="movie-chart">
+        <h3 id="movie-chart">Por película</h3>
+        <div class="bar-list">
+          @for (group of analytics.byMovie; track group.label) {
+            <article class="bar-row">
+              <div class="bar-label">
+                <strong>{{ group.label }}</strong>
+                <span>{{ occupancyPercent(group.totalSeats, group.heldSeats, group.paidSeats) }}% ocupado</span>
+              </div>
+              <div class="bar-track" aria-hidden="true">
+                <i class="held" [style.width.%]="occupancyPercent(group.totalSeats, group.heldSeats, 0)"></i>
+                <i class="paid" [style.width.%]="occupancyPercent(group.totalSeats, 0, group.paidSeats)"></i>
+              </div>
+              <small>{{ group.heldSeats }} temporal · {{ group.paidSeats }} pagado · {{ group.totalSeats }} total</small>
+            </article>
+          }
+        </div>
+      </section>
+
+      <section class="chart-panel" aria-labelledby="auditorium-chart">
+        <h3 id="auditorium-chart">Por sala</h3>
+        <div class="bar-list">
+          @for (group of analytics.byAuditorium; track group.label) {
+            <article class="bar-row">
+              <div class="bar-label">
+                <strong>{{ group.label }}</strong>
+                <span>{{ occupancyPercent(group.totalSeats, group.heldSeats, group.paidSeats) }}% ocupado</span>
+              </div>
+              <div class="bar-track" aria-hidden="true">
+                <i class="held" [style.width.%]="occupancyPercent(group.totalSeats, group.heldSeats, 0)"></i>
+                <i class="paid" [style.width.%]="occupancyPercent(group.totalSeats, 0, group.paidSeats)"></i>
+              </div>
+              <small>{{ group.heldSeats }} temporal · {{ group.paidSeats }} pagado · {{ group.totalSeats }} total</small>
+            </article>
+          }
+        </div>
+      </section>
+
+      <section class="chart-panel" aria-labelledby="user-chart">
+        <h3 id="user-chart">Por usuario</h3>
+        @if (byUser.length > 0) {
+          <div class="bar-list">
+            @for (group of byUser; track group.label) {
+              <article class="bar-row">
+                <div class="bar-label">
+                  <strong>{{ group.label }}</strong>
+                  <span>{{ group.totalSeats }} asiento(s)</span>
+                </div>
+                <div class="bar-track" aria-hidden="true">
+                  <i class="held" [style.width.%]="occupancyPercent(group.totalSeats, group.heldSeats, 0)"></i>
+                  <i class="paid" [style.width.%]="occupancyPercent(group.totalSeats, 0, group.paidSeats)"></i>
+                </div>
+                <small>{{ group.heldSeats }} temporal · {{ group.paidSeats }} pagado</small>
+              </article>
+            }
+          </div>
+        } @else {
+          <p class="empty-state">Todavía no hay asientos reservados o pagados por usuario.</p>
+        }
+      </section>
+    </div>
+
+    <section class="table-panel" aria-labelledby="showtime-table">
+      <h3 id="showtime-table">Por horario</h3>
+      <div class="showtime-table">
+        <div class="table-head">
+          <span>Hora</span>
+          <span>Película</span>
+          <span>Sala</span>
+          <span>Temporal</span>
+          <span>Pagado</span>
+          <span>Ocupación</span>
+        </div>
+        @for (showtime of analytics.byShowtime; track showtime.screeningId) {
+          <div class="table-row">
+            <span>{{ formatDate(showtime.startsAt) }}</span>
+            <strong>{{ showtime.movieTitle }}</strong>
+            <span>{{ showtime.auditoriumName }}</span>
+            <span>{{ showtime.heldSeats }}</span>
+            <span>{{ showtime.paidSeats }}</span>
+            <span>{{ occupancyPercent(showtime.totalSeats, showtime.heldSeats, showtime.paidSeats) }}%</span>
+          </div>
+        }
+      </div>
+    </section>
+  } @else {
+    <p class="empty-state">Cargando estadísticas...</p>
+  }
+</section>

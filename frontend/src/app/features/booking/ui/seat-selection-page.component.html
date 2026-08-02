@@ -1,0 +1,80 @@
+<section class="booking-page" aria-labelledby="seat-map-title">
+  <aside class="summary-panel">
+    @if (posterUrl) {
+      <img class="summary-poster" [src]="posterUrl" [alt]="'Arte de ' + screening?.movieTitle" />
+    }
+    <p class="eyebrow">Tu función</p>
+    <h2>{{ screening?.movieTitle }}</h2>
+    @if (genreHint) {
+      <p>{{ genreHint }}</p>
+    }
+    <p>{{ screening?.auditoriumName }}</p>
+    @if (screening?.startsAt) {
+      <strong>{{ formatDate(screening!.startsAt) }}</strong>
+    }
+    <dl class="mini-metrics">
+      <div><dt>Disponibles</dt><dd>{{ availableSeatCount }}</dd></div>
+      <div><dt>Elegidos</dt><dd>{{ selectedSeatCount }}</dd></div>
+    </dl>
+    @if (selectedSeatCount === 0) {
+      <p class="hint">Elige al menos un asiento para continuar.</p>
+    } @else {
+      <p class="hint ready">{{ selectedSeatCount }} asiento(s) listos para reservar.</p>
+    }
+    <button type="button" class="secondary-action" (click)="changeShowtime.emit()">Cambiar función</button>
+  </aside>
+
+  <section class="seat-panel">
+    <div class="screen" aria-hidden="true">Pantalla</div>
+    <div class="panel-heading">
+      <div>
+        <h2 id="seat-map-title">Selecciona tus asientos</h2>
+        <p>Distingue tus reservas y compras frente a las de otros usuarios.</p>
+      </div>
+      <div class="legend" aria-label="Leyenda de asientos">
+        <span><i class="seat available"></i>Libre</span>
+        <span><i class="seat selected"></i>Elegido</span>
+        <span><i class="seat own-held"></i>Tu reserva</span>
+        <span><i class="seat other-held"></i>Reserva ajena</span>
+        <span><i class="seat own-paid"></i>Tu compra</span>
+        <span><i class="seat other-paid"></i>Compra ajena</span>
+      </div>
+    </div>
+
+    @if (loading) {
+      <div class="empty-state">Sincronizando sala...</div>
+    } @else {
+      <div class="seat-map" aria-label="Selección de asientos">
+        @for (row of seatRows; track row.label) {
+          <div class="seat-row">
+            <span class="row-label">{{ row.label }}</span>
+            @for (seat of row.seats; track seat.code) {
+              <button
+                type="button"
+                class="seat"
+                [class.selected]="seat.state === 'selected'"
+                [class.own-held]="seat.state === 'own-held'"
+                [class.other-held]="seat.state === 'other-held'"
+                [class.own-paid]="seat.state === 'own-paid'"
+                [class.other-paid]="seat.state === 'other-paid'"
+                [disabled]="(seat.state !== 'available' && seat.state !== 'selected') || saving"
+                [attr.aria-pressed]="seat.state === 'selected'"
+                [attr.title]="seat.ownerLabel + ' · ' + seat.statusLabel"
+                (click)="seatSelected.emit(seat.code)"
+              >
+                {{ seat.code }}
+              </button>
+            }
+          </div>
+        }
+      </div>
+    }
+
+    <footer class="page-actions">
+      <button type="button" class="secondary-action" (click)="changeShowtime.emit()">Volver</button>
+      <button type="button" class="primary-action" [disabled]="selectedSeatCount === 0" (click)="continueSelected.emit()">
+        Continuar
+      </button>
+    </footer>
+  </section>
+</section>

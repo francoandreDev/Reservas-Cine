@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 460" role="img" aria-label="Poster abstracto de The Matrix">
+  <defs>
+    <linearGradient id="screen" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#04120b"/>
+      <stop offset=".58" stop-color="#092013"/>
+      <stop offset="1" stop-color="#020604"/>
+    </linearGradient>
+    <filter id="greenGlow">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+  </defs>
+  <rect width="320" height="460" fill="url(#screen)"/>
+  <g fill="#4cff91" font-family="Consolas, monospace" font-size="14" opacity=".72">
+    <text x="24" y="44">101001</text><text x="168" y="70">01011</text><text x="248" y="106">001</text>
+    <text x="62" y="128">1100101</text><text x="220" y="161">0010</text><text x="34" y="205">011011</text>
+    <text x="150" y="248">10110</text><text x="92" y="319">000101</text><text x="205" y="386">1110</text>
+  </g>
+  <g opacity=".3" filter="url(#greenGlow)">
+    <path d="M46 0v460M112 0v460M176 0v460M258 0v460" stroke="#43ff7f" stroke-width="2"/>
+  </g>
+  <path d="M61 309c48-102 151-102 198 0" fill="none" stroke="#d7ffe6" stroke-linecap="round" stroke-width="15" opacity=".78"/>
+  <path d="M84 203h152v84H84z" fill="#020604" opacity=".78"/>
+  <path d="M111 244h98" stroke="#4cff91" stroke-linecap="round" stroke-width="10"/>
+  <path d="M88 292h144" stroke="#d7ffe6" stroke-linecap="round" stroke-width="6" opacity=".58"/>
+  <rect x="96" y="316" width="128" height="18" rx="9" fill="#d7ffe6" opacity=".82"/>
+  <rect x="18" y="18" width="284" height="424" rx="10" fill="none" stroke="#73ffaa" stroke-opacity=".18" stroke-width="2"/>
+  <text x="34" y="83" fill="#eafff1" font-family="Arial, sans-serif" font-size="34" font-weight="900">The Matrix</text>
+  <text x="35" y="409" fill="#9fffc3" font-family="Arial, sans-serif" font-size="12" font-weight="800">ACCION · CODIGO · ELECCION</text>
+</svg>

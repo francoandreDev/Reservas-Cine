@@ -1,0 +1,87 @@
+<section class="welcome-page" aria-labelledby="welcome-title">
+  <div class="welcome-copy">
+    <p class="eyebrow">Cine Reservas</p>
+    <h1 id="welcome-title">Reserva tu función sin perder el asiento</h1>
+    <p class="subtitle">
+      Aquí puedes comprar entradas de cine paso a paso: eliges quién reserva, escoges la película y el horario,
+      seleccionas tus asientos y decides si pagar o cancelar antes de que venza la reserva temporal.
+    </p>
+
+    <div class="welcome-actions">
+      <button type="button" class="primary-action" (click)="bookingSelected.emit()">Reservar entradas</button>
+      <button type="button" class="secondary-action" (click)="analyticsSelected.emit()" [disabled]="!analytics">
+        Ver estadísticas
+      </button>
+    </div>
+
+    <section class="how-it-works" aria-labelledby="how-it-works-title">
+      <h2 id="how-it-works-title">Cómo funciona</h2>
+      <ol>
+        <li>
+          <span>1</span>
+          <div>
+            <strong>Elige tu cuenta</strong>
+            <p>Usa el selector de arriba para reservar como Franco, Lucía o Mateo.</p>
+          </div>
+        </li>
+        <li>
+          <span>2</span>
+          <div>
+            <strong>Escoge película y horario</strong>
+            <p>La cartelera muestra salas, horas y asientos libres para cada función.</p>
+          </div>
+        </li>
+        <li>
+          <span>3</span>
+          <div>
+            <strong>Selecciona tus asientos</strong>
+            <p>Verás cuáles están libres, cuáles son tuyos y cuáles pertenecen a otros usuarios.</p>
+          </div>
+        </li>
+        <li>
+          <span>4</span>
+          <div>
+            <strong>Confirma o libera</strong>
+            <p>Tu reserva dura 15 minutos. Puedes pagarla, cancelarla o cambiar de función.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+  </div>
+
+  <aside class="welcome-panel" aria-label="Resumen del sistema">
+    <div class="poster-stack" aria-hidden="true">
+      <img src="/posters/dune-part-two.svg" alt="" />
+      <img src="/posters/interstellar.svg" alt="" />
+      <img src="/posters/spider-verse.svg" alt="" />
+    </div>
+
+    <div class="status-row">
+      <span [class.online]="apiOnline">{{ apiOnline ? 'Sistema sincronizado' : 'Esperando backend' }}</span>
+    </div>
+
+    <div class="metric-strip">
+      <article>
+        <span>Total</span>
+        <strong>{{ analytics?.totalSeats ?? 0 }}</strong>
+      </article>
+      <article>
+        <span>Temporales</span>
+        <strong>{{ analytics?.heldSeats ?? 0 }}</strong>
+      </article>
+      <article>
+        <span>Pagados</span>
+        <strong>{{ analytics?.paidSeats ?? 0 }}</strong>
+      </article>
+    </div>
+
+    <section class="quick-guide" aria-label="Qué puedes ver en la página">
+      <h2>Qué puedes revisar</h2>
+      <ul>
+        <li>En reservas: cartelera, asientos, pagos y cancelaciones.</li>
+        <li>En estadísticas: ocupación por película, sala, usuario y horario.</li>
+        <li>En el mapa de asientos: reservas temporales y compras ya pagadas.</li>
+      </ul>
+    </section>
+  </aside>
+</section>

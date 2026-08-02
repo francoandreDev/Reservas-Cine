@@ -1,0 +1,44 @@
+<section class="booking-page" aria-labelledby="checkout-title">
+  <section class="checkout-panel">
+    <p class="eyebrow">Reserva</p>
+    <h2 id="checkout-title">Confirma tus entradas</h2>
+    <label>
+      Nombre
+      <input
+        type="text"
+        [value]="customerName"
+        (input)="customerNameChanged.emit($any($event.target).value)"
+        placeholder="Nombre del cliente"
+      />
+    </label>
+    <div class="selected-list">
+      <span>Asientos elegidos</span>
+      <strong>{{ selectedSeats.join(', ') || 'Ninguno' }}</strong>
+    </div>
+    <button
+      type="button"
+      class="primary-action"
+      (click)="reserveSelected.emit()"
+      [disabled]="saving || selectedSeats.length === 0 || !customerName.trim()"
+    >
+      {{ saving ? 'Reservando...' : 'Reservar por 15 minutos' }}
+    </button>
+    <app-feedback-message [message]="feedback" [kind]="feedbackKind" />
+  </section>
+
+  <aside class="summary-panel">
+    @if (posterUrl) {
+      <img class="summary-poster" [src]="posterUrl" [alt]="'Arte de ' + screening?.movieTitle" />
+    }
+    <p class="eyebrow">Detalle</p>
+    <h2>{{ screening?.movieTitle }}</h2>
+    @if (genreHint) {
+      <p>{{ genreHint }}</p>
+    }
+    <p>{{ screening?.auditoriumName }}</p>
+    @if (screening?.startsAt) {
+      <strong>{{ formatDate(screening!.startsAt) }}</strong>
+    }
+    <button type="button" class="secondary-action" (click)="editSeats.emit()">Editar asientos</button>
+  </aside>
+</section>

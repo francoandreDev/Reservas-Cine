@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 460" role="img" aria-label="Poster abstracto de Interestelar">
+  <defs>
+    <linearGradient id="space" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#060914"/>
+      <stop offset=".42" stop-color="#102f4a"/>
+      <stop offset=".7" stop-color="#c17f3b"/>
+      <stop offset="1" stop-color="#0b1118"/>
+    </linearGradient>
+    <radialGradient id="gargantua" cx=".5" cy=".31" r=".37">
+      <stop offset="0" stop-color="#fff7cf"/>
+      <stop offset=".33" stop-color="#f0b556"/>
+      <stop offset=".58" stop-color="#6f3c21"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+  </defs>
+  <rect width="320" height="460" fill="url(#space)"/>
+  <g fill="#fff" opacity=".72">
+    <circle cx="39" cy="91" r="1.6"/><circle cx="79" cy="44" r="1.2"/><circle cx="253" cy="54" r="1.4"/><circle cx="284" cy="137" r="1.8"/><circle cx="214" cy="104" r="1"/>
+  </g>
+  <circle cx="160" cy="144" r="122" fill="url(#gargantua)"/>
+  <ellipse cx="160" cy="184" rx="132" ry="26" fill="#04060b"/>
+  <ellipse cx="160" cy="184" rx="132" ry="26" fill="#f7c96a" filter="url(#glow)" opacity=".33"/>
+  <path d="M0 298h320v162H0z" fill="#101820"/>
+  <path d="M38 332h244M57 363h206M82 395h156" stroke="#d7e5ea" stroke-linecap="round" stroke-width="8" opacity=".38"/>
+  <path d="M118 279h84l-14 72h-56z" fill="#d9e3ea"/>
+  <path d="M135 249h50l18 31h-86z" fill="#f8fbff"/>
+  <path d="M144 286h33v46h-33z" fill="#0d1723" opacity=".82"/>
+  <path d="M110 276 82 315M210 276l28 39" stroke="#f8fbff" stroke-linecap="round" stroke-width="7" opacity=".82"/>
+  <rect x="18" y="18" width="284" height="424" rx="10" fill="none" stroke="#eaf4ff" stroke-opacity=".18" stroke-width="2"/>
+  <text x="28" y="65" fill="#f8fafc" font-family="Arial, sans-serif" font-size="32" font-weight="800">Interestelar</text>
+  <text x="29" y="408" fill="#d8e7ef" font-family="Arial, sans-serif" font-size="12" font-weight="700">VIAJE · TIEMPO · ESPACIO</text>
+</svg>

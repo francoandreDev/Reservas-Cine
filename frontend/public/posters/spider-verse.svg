@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 460" role="img" aria-label="Poster abstracto de Spider-Verse">
+  <defs>
+    <linearGradient id="neon" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#0f1bc2"/>
+      <stop offset=".38" stop-color="#c51467"/>
+      <stop offset=".72" stop-color="#ff3b4f"/>
+      <stop offset="1" stop-color="#ffc238"/>
+    </linearGradient>
+    <pattern id="halftone" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.4" fill="#fff" opacity=".22"/>
+    </pattern>
+  </defs>
+  <rect width="320" height="460" fill="url(#neon)"/>
+  <rect width="320" height="460" fill="url(#halftone)" opacity=".55"/>
+  <path d="M-30 384 352 2M-24 303 282-3M30 468 352 146" stroke="#fff" stroke-width="13" opacity=".22"/>
+  <path d="M48 126h224v210H48z" fill="#060829" opacity=".65"/>
+  <path d="M76 116 244 338M244 116 76 338M160 108v244M42 230h236" stroke="#ffe95d" stroke-width="7" opacity=".32"/>
+  <circle cx="160" cy="222" r="78" fill="#fff"/>
+  <path d="M115 208c25-28 65-28 90 0-24 24-66 24-90 0z" fill="#101828"/>
+  <path d="M118 260c31 25 61 25 86 0" fill="none" stroke="#101828" stroke-linecap="round" stroke-width="9"/>
+  <path d="M85 162c-32 44-34 96-4 141M235 162c32 44 34 96 4 141" fill="none" stroke="#fff" stroke-width="4" opacity=".38"/>
+  <rect x="18" y="18" width="284" height="424" rx="10" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="2"/>
+  <text x="27" y="61" fill="#fff" font-family="Arial, sans-serif" font-size="27" font-weight="900">Spider-Verse</text>
+  <text x="29" y="409" fill="#fff" font-family="Arial, sans-serif" font-size="12" font-weight="800">ANIMACION · MULTIVERSO</text>
+</svg>

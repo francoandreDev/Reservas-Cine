@@ -1,0 +1,110 @@
+.reservations-band,
+.empty-state,
+.reservation-item {
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+}
+
+.reservations-band {
+  margin-top: 1rem;
+  padding: 1rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.panel-heading,
+.reservation-item,
+.reservation-actions {
+  display: flex;
+  gap: 1rem;
+}
+
+.panel-heading,
+.reservation-item {
+  align-items: center;
+  justify-content: space-between;
+}
+
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h2 {
+  font-size: 1.45rem;
+}
+
+h3 {
+  font-size: 1.05rem;
+}
+
+p {
+  color: var(--color-muted);
+}
+
+.empty-state {
+  margin-top: 1rem;
+  padding: 1rem;
+  color: var(--color-muted);
+}
+
+.reservation-list {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.reservation-item {
+  padding: 0.9rem;
+}
+
+.status-pill {
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 0.48rem 0.7rem;
+  background: var(--color-surface);
+  color: var(--color-muted);
+  font-size: 0.86rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+button {
+  min-height: 44px;
+  border-radius: 8px;
+  padding: 0 0.95rem;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.primary-action {
+  border: 1px solid transparent;
+  background: var(--color-action);
+  color: #fff;
+}
+
+.secondary-action {
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+@media (max-width: 860px) {
+  .panel-heading,
+  .reservation-item {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}

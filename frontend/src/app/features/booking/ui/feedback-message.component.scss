@@ -1,0 +1,46 @@
+.feedback {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  border: 1px solid var(--feedback-border);
+  border-radius: 8px;
+  padding: 0.65rem 0.75rem;
+  background: var(--feedback-bg);
+  color: var(--feedback-text);
+  font-weight: 700;
+}
+
+.feedback span {
+  display: inline-grid;
+  width: 1.35rem;
+  aspect-ratio: 1;
+  margin-right: 0.55rem;
+  place-items: center;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.32);
+}
+
+.info,
+.loading {
+  --feedback-bg: var(--color-info-bg);
+  --feedback-border: var(--color-info-border);
+  --feedback-text: var(--color-info-text);
+}
+
+.success {
+  --feedback-bg: var(--color-success-bg);
+  --feedback-border: var(--color-success-border);
+  --feedback-text: var(--color-success-text);
+}
+
+.warning {
+  --feedback-bg: var(--color-warning-bg);
+  --feedback-border: var(--color-warning-border);
+  --feedback-text: var(--color-warning-text);
+}
+
+.error {
+  --feedback-bg: var(--color-danger-bg);
+  --feedback-border: var(--color-danger-border);
+  --feedback-text: var(--color-danger-text);
+}

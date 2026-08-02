@@ -1,0 +1,116 @@
+<main class="app-shell">
+  <section class="session-bar" aria-label="Sesión de reserva">
+    <app-user-account-selector
+      [profiles]="store.userProfiles()"
+      [selectedUserId]="store.selectedUserId()"
+      (userSelected)="store.selectUser($event)"
+    />
+
+    <div class="session-actions">
+      <app-theme-toggle />
+      <span class="api-status" [class.online]="store.apiOnline()">
+        {{ store.apiOnline() ? 'Cartelera actualizada' : 'Sin conexión' }}
+      </span>
+      <button type="button" class="icon-button" (click)="store.refreshWorkspace()" [disabled]="store.loading()" title="Refrescar cartelera">
+        ↻
+      </button>
+    </div>
+  </section>
+
+  @if (currentView === 'home') {
+    <app-welcome-page
+      [analytics]="store.analytics()"
+      [apiOnline]="store.apiOnline()"
+      (bookingSelected)="openBooking()"
+      (analyticsSelected)="openAnalytics()"
+    />
+  }
+
+  @if (currentView === 'booking') {
+    <header class="page-header">
+      <button type="button" class="back-button" (click)="goHome()">← Volver al inicio</button>
+      <div>
+        <p class="eyebrow">Reservas</p>
+        <h1>Compra tus entradas</h1>
+        <p class="subtitle">Elige una película, selecciona tus asientos y confirma tu reserva.</p>
+      </div>
+    </header>
+
+    <app-booking-stepper
+      [currentStep]="store.currentStep()"
+      [canOpenSeats]="store.canContinueToSeats()"
+      [canOpenCheckout]="store.canContinueToCheckout()"
+      (stepSelected)="openStep($event)"
+    />
+
+    <app-feedback-message [message]="store.feedback()" [kind]="store.feedbackKind()" />
+
+    @if (store.currentStep() === 'showtimes') {
+      <app-showtimes-page
+        [movies]="store.movieCards()"
+        [selectedScreeningId]="store.selectedScreeningId()"
+        [saving]="store.saving()"
+        [formatTime]="formatTime"
+        (screeningSelected)="store.selectScreening($event)"
+        (continueSelected)="store.goToSeats()"
+      />
+    }
+
+    @if (store.currentStep() === 'seats') {
+      <app-seat-selection-page
+        [screening]="store.workspace()?.screening ?? null"
+        [seatRows]="store.seatRows()"
+        [selectedSeatCount]="store.selectedSeats().length"
+        [availableSeatCount]="store.availableSeats()"
+        [posterUrl]="store.selectedMovieCard()?.posterUrl ?? ''"
+        [genreHint]="store.selectedMovieCard()?.genreHint ?? ''"
+        [loading]="store.loading()"
+        [saving]="store.saving()"
+        [formatDate]="formatDate"
+        (seatSelected)="store.selectSeat($event)"
+        (changeShowtime)="store.goToShowtimes()"
+        (continueSelected)="store.goToCheckout()"
+      />
+    }
+
+    @if (store.currentStep() === 'checkout') {
+      <app-checkout-page
+        [screening]="store.workspace()?.screening ?? null"
+        [customerName]="store.customerName()"
+        [selectedSeats]="store.selectedSeats()"
+        [posterUrl]="store.selectedMovieCard()?.posterUrl ?? ''"
+        [genreHint]="store.selectedMovieCard()?.genreHint ?? ''"
+        [saving]="store.saving()"
+        [feedback]="store.feedback()"
+        [feedbackKind]="store.feedbackKind()"
+        [formatDate]="formatDate"
+        (customerNameChanged)="updateCustomerName($event)"
+        (reserveSelected)="store.reserveSelectedSeats()"
+        (editSeats)="store.goToSeats()"
+      />
+
+      <app-active-reservations
+        [reservations]="store.activeReservations()"
+        [saving]="store.saving()"
+        [formatDate]="formatDate"
+        [statusLabel]="store.statusLabel"
+        (paySelected)="store.pay($event)"
+        (cancelSelected)="store.cancel($event)"
+        (releaseExpiredSelected)="store.releaseExpired()"
+      />
+    }
+  }
+
+  @if (currentView === 'analytics') {
+    <header class="page-header compact">
+      <button type="button" class="back-button" (click)="goHome()">← Volver al inicio</button>
+    </header>
+    <app-feedback-message [message]="store.feedback()" [kind]="store.feedbackKind()" />
+    <app-analytics-page
+      [analytics]="store.analytics()"
+      [byUser]="store.analyticsByUser()"
+      [formatDate]="formatDate"
+      [occupancyPercent]="store.occupancyPercent"
+    />
+  }
+</main>

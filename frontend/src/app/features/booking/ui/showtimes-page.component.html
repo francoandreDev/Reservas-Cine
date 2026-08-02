@@ -1,0 +1,45 @@
+<section class="page-grid" aria-labelledby="showtimes-title">
+  <div class="page-copy">
+    <p class="eyebrow">Cartelera</p>
+    <h2 id="showtimes-title">Funciones disponibles hoy</h2>
+    <p>Escoge el horario que prefieras. La disponibilidad se calcula para cada función y sala.</p>
+  </div>
+
+  <div class="movie-list">
+    @for (movie of movies; track movie.movieTitle) {
+      <article class="movie-item">
+        <figure class="poster-frame">
+          <img class="movie-poster" [src]="movie.posterUrl" [alt]="'Arte de ' + movie.movieTitle" />
+        </figure>
+        <div class="movie-copy">
+          <h3>{{ movie.movieTitle }}</h3>
+          <p class="genre">{{ movie.genreHint }}</p>
+          <p class="count">{{ movie.showtimes.length }} horarios disponibles</p>
+        </div>
+        <div class="showtime-list" aria-label="Horarios disponibles">
+          @for (showtime of movie.showtimes; track showtime.id) {
+            <button
+              type="button"
+              class="showtime-button"
+              [class.active]="selectedScreeningId === showtime.id"
+              [disabled]="saving"
+              (click)="screeningSelected.emit(showtime.id)"
+            >
+              <span>{{ formatTime(showtime.startsAt) }}</span>
+              <small>{{ showtime.auditoriumName }} · {{ showtime.totalSeats - showtime.reservedSeats }} libres</small>
+              @if (selectedScreeningId === showtime.id) {
+                <strong>Seleccionada</strong>
+              }
+            </button>
+          }
+        </div>
+      </article>
+    }
+  </div>
+
+  <footer class="page-actions">
+    <button type="button" class="primary-action" [disabled]="!selectedScreeningId" (click)="continueSelected.emit()">
+      Elegir asientos
+    </button>
+  </footer>
+</section>

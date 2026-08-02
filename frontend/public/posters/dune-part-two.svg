@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 460" role="img" aria-label="Poster abstracto de Duna Parte Dos">
+  <defs>
+    <linearGradient id="sky" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#2a160f"/>
+      <stop offset=".42" stop-color="#985f35"/>
+      <stop offset=".78" stop-color="#d59a55"/>
+      <stop offset="1" stop-color="#28150f"/>
+    </linearGradient>
+    <radialGradient id="sun" cx=".67" cy=".22" r=".26">
+      <stop offset="0" stop-color="#ffe3a1"/>
+      <stop offset=".55" stop-color="#e5b15f"/>
+      <stop offset="1" stop-color="#e5b15f" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="grain">
+      <feTurbulence baseFrequency=".9" numOctaves="2" seed="4" type="fractalNoise"/>
+      <feColorMatrix values="0 0 0 0 0.85 0 0 0 0 0.55 0 0 0 0 0.32 0 0 0 .16 0"/>
+    </filter>
+  </defs>
+  <rect width="320" height="460" fill="url(#sky)"/>
+  <rect width="320" height="460" filter="url(#grain)" opacity=".28"/>
+  <circle cx="218" cy="98" r="92" fill="url(#sun)"/>
+  <path d="M0 246c58-36 111-55 168-53 58 2 99 26 152 13v254H0z" fill="#5a321f" opacity=".78"/>
+  <path d="M0 306c79-42 157-48 238-23 27 8 54 21 82 14v163H0z" fill="#2d1913" opacity=".92"/>
+  <path d="M0 366c95-38 213-38 320 1v93H0z" fill="#160d0b"/>
+  <path d="M70 214c54-29 123-31 181-3-58 22-123 23-181 3z" fill="#170b08"/>
+  <path d="M130 139h62l-8 88c-15 5-30 6-46 2z" fill="#1e0e0a" opacity=".82"/>
+  <path d="M101 293c37-48 82-48 119 0" fill="none" stroke="#eec77c" stroke-linecap="round" stroke-width="9" opacity=".7"/>
+  <path d="M40 255c69-21 154-24 239-4" fill="none" stroke="#f7d58d" stroke-linecap="round" stroke-width="3" opacity=".4"/>
+  <rect x="18" y="18" width="284" height="424" rx="10" fill="none" stroke="#f8dfab" stroke-opacity=".2" stroke-width="2"/>
+  <text x="30" y="72" fill="#fff7e2" font-family="Arial, sans-serif" font-size="38" font-weight="800">Duna</text>
+  <text x="31" y="107" fill="#fff0c7" font-family="Arial, sans-serif" font-size="20" font-weight="800" letter-spacing="2">PARTE DOS</text>
+  <text x="31" y="408" fill="#fff0c7" font-family="Arial, sans-serif" font-size="12" font-weight="700">SAL 3 · FORMATO 2D</text>
+</svg>

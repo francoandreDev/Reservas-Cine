@@ -4,13 +4,63 @@
 }
 
 :root {
-  --color-page: #f7f8fa;
+  --color-page: #f4f1ea;
   --color-surface: #ffffff;
-  --color-text: #18202a;
-  --color-muted: #667085;
-  --color-border: #d8dee8;
-  --color-action: #0f766e;
-  --color-focus: #f2b705;
+  --color-surface-raised: #fffaf1;
+  --color-text: #1d2329;
+  --color-muted: #69727d;
+  --color-border: #d7d2c8;
+  --color-action: #0b7a75;
+  --color-action-hover: #09645f;
+  --color-focus: #d99d1a;
+  --color-screen: #e8edf2;
+  --color-screen-border: #b6c1cc;
+  --color-seat: #f8fafc;
+  --color-seat-border: #b9c2cc;
+  --color-danger-bg: #f9dde0;
+  --color-danger-border: #df8891;
+  --color-danger-text: #8a1f2d;
+  --color-success-bg: #dff3ea;
+  --color-success-border: #8dcbb0;
+  --color-success-text: #176647;
+  --color-info-bg: #e8f1f8;
+  --color-info-border: #a9c7df;
+  --color-info-text: #235471;
+  --color-warning-bg: #fff1cc;
+  --color-warning-border: #e2b94d;
+  --color-warning-text: #775310;
+  --shadow-soft: 0 18px 50px rgb(29 35 41 / 0.1);
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --color-page: #111315;
+  --color-surface: #1a1f24;
+  --color-surface-raised: #222830;
+  --color-text: #f4f7fa;
+  --color-muted: #aab4bf;
+  --color-border: #343d46;
+  --color-action: #19a59d;
+  --color-action-hover: #25bdb4;
+  --color-focus: #f0b94a;
+  --color-screen: #29313a;
+  --color-screen-border: #53606c;
+  --color-seat: #202832;
+  --color-seat-border: #4b5865;
+  --color-danger-bg: #3a2026;
+  --color-danger-border: #9d5360;
+  --color-danger-text: #ffb9c2;
+  --color-success-bg: #16382f;
+  --color-success-border: #35856e;
+  --color-success-text: #9fe2ca;
+  --color-info-bg: #162b3a;
+  --color-info-border: #376f8f;
+  --color-info-text: #b9dcef;
+  --color-warning-bg: #3a3016;
+  --color-warning-border: #94743b;
+  --color-warning-text: #f2d389;
+  --shadow-soft: 0 18px 60px rgb(0 0 0 / 0.32);
+  color-scheme: dark;
 }
 
 html,
@@ -20,4 +70,32 @@ body {
 
 body {
   margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes seat-pop {
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
 }

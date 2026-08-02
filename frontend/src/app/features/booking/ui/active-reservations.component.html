@@ -1,0 +1,37 @@
+<section class="reservations-band" aria-labelledby="reservations-title">
+  <div class="panel-heading">
+    <div>
+      <h2 id="reservations-title">Tus reservas activas</h2>
+      <p>Paga o cancela reservas temporales para liberar asientos correctamente.</p>
+    </div>
+    <button type="button" class="secondary-action" (click)="releaseExpiredSelected.emit()" [disabled]="saving">
+      {{ saving ? 'Revisando...' : 'Liberar vencidas' }}
+    </button>
+  </div>
+
+  @if (reservations.length === 0) {
+    <div class="empty-state">Aún no hay reservas activas para esta función.</div>
+  } @else {
+    <div class="reservation-list">
+      @for (reservation of reservations; track reservation.id) {
+        <article class="reservation-item">
+          <div>
+            <span class="status-pill">{{ statusLabel(reservation.status) }}</span>
+            <h3>{{ reservation.seats.join(', ') }}</h3>
+            <p>Vence: {{ formatDate(reservation.expiresAt) }}</p>
+          </div>
+          <div class="reservation-actions">
+            @if (reservation.status === 'HELD') {
+              <button type="button" class="primary-action compact" (click)="paySelected.emit(reservation)" [disabled]="saving">
+                {{ saving ? 'Procesando...' : 'Pagar' }}
+              </button>
+            }
+            <button type="button" class="secondary-action compact" (click)="cancelSelected.emit(reservation)" [disabled]="saving">
+              Cancelar
+            </button>
+          </div>
+        </article>
+      }
+    </div>
+  }
+</section>

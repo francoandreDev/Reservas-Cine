@@ -1,0 +1,136 @@
+.booking-page {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.checkout-panel,
+.summary-panel {
+  display: grid;
+  gap: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 1rem;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-soft);
+  animation: page-in 260ms ease both;
+}
+
+.checkout-panel {
+  flex: 1;
+}
+
+.summary-panel {
+  width: 300px;
+  position: sticky;
+  top: 1rem;
+  background: var(--color-surface-raised);
+}
+
+.summary-poster {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 8px;
+  object-fit: cover;
+  background: var(--color-surface);
+}
+
+.eyebrow,
+label,
+.selected-list span {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+h2,
+p {
+  margin: 0;
+}
+
+h2 {
+  font-size: 1.45rem;
+}
+
+p {
+  color: var(--color-muted);
+}
+
+label {
+  display: grid;
+  gap: 0.45rem;
+}
+
+input {
+  min-height: 44px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 0 0.75rem;
+  color: var(--color-text);
+  background: var(--color-page);
+  font: inherit;
+}
+
+input:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.selected-list {
+  border-block: 1px solid var(--color-border);
+  padding: 0.9rem 0;
+}
+
+.selected-list strong {
+  display: block;
+  margin-top: 0.35rem;
+}
+
+button {
+  min-height: 44px;
+  border-radius: 8px;
+  padding: 0 0.95rem;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.primary-action {
+  border: 1px solid transparent;
+  background: var(--color-action);
+  color: #fff;
+}
+
+.primary-action:hover:not(:disabled) {
+  background: var(--color-action-hover);
+}
+
+.secondary-action {
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.secondary-action:hover:not(:disabled) {
+  border-color: var(--color-action);
+}
+
+@media (max-width: 860px) {
+  .booking-page {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .summary-panel {
+    width: auto;
+    position: static;
+  }
+}

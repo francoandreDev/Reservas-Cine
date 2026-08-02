@@ -16,8 +16,10 @@ class SecurityConfig {
 	SecurityFilterChain apiSecurity(HttpSecurity http) throws Exception {
 		return http
 				.csrf(AbstractHttpConfigurer::disable)
+				.cors(withDefaults())
 				.authorizeHttpRequests(requests -> requests
 						.requestMatchers(HttpMethod.GET, "/api/v1/system/status").permitAll()
+						.requestMatchers("/api/v1/cinema/**").permitAll()
 						.requestMatchers("/actuator/health", "/actuator/health/**").permitAll()
 						.anyRequest().authenticated())
 				.httpBasic(withDefaults())
