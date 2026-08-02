@@ -20,6 +20,17 @@ public final class Screening {
 		this.reservations = new ArrayList<>();
 	}
 
+	public static Screening restore(
+			ScreeningId id,
+			MovieTitle movieTitle,
+			Auditorium auditorium,
+			ScreeningSchedule schedule,
+			List<Reservation> reservations) {
+		Screening screening = new Screening(id, movieTitle, auditorium, schedule);
+		screening.reservations.addAll(List.copyOf(Objects.requireNonNull(reservations, "Reservations are required")));
+		return screening;
+	}
+
 	public ScreeningId id() {
 		return id;
 	}

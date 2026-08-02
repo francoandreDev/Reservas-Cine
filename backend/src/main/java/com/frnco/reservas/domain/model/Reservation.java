@@ -35,6 +35,10 @@ public final class Reservation {
 		return reservation;
 	}
 
+	public static Reservation restore(ReservationId id, ScreeningId screeningId, CustomerId customerId, List<SeatCode> seats) {
+		return new Reservation(id, screeningId, customerId, seats);
+	}
+
 	public ReservationId id() {
 		return id;
 	}
