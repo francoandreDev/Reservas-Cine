@@ -111,6 +111,7 @@ public final class Reservation {
 	public boolean blocksSeatAt(OffsetDateTime now) {
 		return status != ReservationStatus.PAYMENT_FAILED
 				&& status != ReservationStatus.EXPIRED
+				&& status != ReservationStatus.CANCELLED
 				&& !isExpiredAt(now);
 	}
 
@@ -134,6 +135,13 @@ public final class Reservation {
 			throw new DomainRuleViolation("Only held reservations can fail payment");
 		}
 		status = ReservationStatus.PAYMENT_FAILED;
+	}
+
+	public void cancel() {
+		if (status != ReservationStatus.HELD && status != ReservationStatus.PAID) {
+			throw new DomainRuleViolation("Only held or paid reservations can be cancelled");
+		}
+		status = ReservationStatus.CANCELLED;
 	}
 
 	public int seatCount() {

@@ -19,4 +19,6 @@ public interface ScreeningReservationStore {
 	void markReservationPaid(Reservation reservation);
 
 	void markPaymentFailedAndReleaseSeats(Reservation reservation);
+
+	void markReservationCancelledAndReleaseSeats(Reservation reservation);
 }

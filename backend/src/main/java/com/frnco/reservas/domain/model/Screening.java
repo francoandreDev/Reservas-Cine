@@ -74,7 +74,8 @@ public final class Screening {
 	public boolean hasReservedSeat(SeatCode seatCode) {
 		return reservations.stream().anyMatch(reservation -> reservation.includesSeat(seatCode)
 				&& reservation.status() != ReservationStatus.PAYMENT_FAILED
-				&& reservation.status() != ReservationStatus.EXPIRED);
+				&& reservation.status() != ReservationStatus.EXPIRED
+				&& reservation.status() != ReservationStatus.CANCELLED);
 	}
 
 	public List<Reservation> reservations() {

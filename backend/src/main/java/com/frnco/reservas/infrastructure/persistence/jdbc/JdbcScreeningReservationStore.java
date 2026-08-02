@@ -166,6 +166,21 @@ public class JdbcScreeningReservationStore implements ScreeningReservationStore 
 				.update();
 	}
 
+	@Override
+	@Transactional
+	public void markReservationCancelledAndReleaseSeats(Reservation reservation) {
+		jdbc.sql("""
+						update cinema_reservations
+						set status = 'CANCELLED'
+						where id = :id
+						""")
+				.param("id", reservation.id().value())
+				.update();
+		jdbc.sql("delete from cinema_reserved_seats where reservation_id = :reservation_id")
+				.param("reservation_id", reservation.id().value())
+				.update();
+	}
+
 	private Screening mapScreening(ResultSet resultSet, int rowNumber) throws SQLException {
 		ScreeningId screeningId = new ScreeningId(resultSet.getObject("screening_id", UUID.class));
 		AuditoriumId auditoriumId = new AuditoriumId(resultSet.getObject("auditorium_id", UUID.class));

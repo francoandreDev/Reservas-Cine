@@ -110,5 +110,9 @@ class RegisterPaymentResultUseCaseTest {
 		public void markPaymentFailedAndReleaseSeats(Reservation reservation) {
 			released = true;
 		}
+
+		@Override
+		public void markReservationCancelledAndReleaseSeats(Reservation reservation) {
+		}
 	}
 }
